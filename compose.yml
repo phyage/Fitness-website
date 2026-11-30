@@ -7,7 +7,7 @@ services:
     environment:
       DB_HOST: db
       DB_USER: flaskuser
-      DB_NAME: prototype
+      DB_NAME: fitness_db
       DB_PASSWORD: ${DB_PASSWORD}
       SECRET_KEY: ${SECRET_KEY}
     volumes:
@@ -22,17 +22,17 @@ services:
     restart: unless-stopped
     environment:
       MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
-      MARIADB_DATABASE: prototype
+      MARIADB_DATABASE: fitness_db
       MARIADB_USER: flaskuser
       MARIADB_PASSWORD: ${MARIADB_PASSWORD}
     volumes:
       - db_data:/var/lib/mysql
-      - ./db/int.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
     healthcheck:
-     test: ["CMD", "healthcheck.sh", "--connect"]
-     interval: 5s
-     timeout: 5s
-     retries: 10
+      test: ["CMD", "healthcheck.sh", "--connect"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
   adminer:
     image: adminer
