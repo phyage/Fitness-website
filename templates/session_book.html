@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Personal training{% endblock %}
+
+{% block content %}
+<h1>Personal training</h1>
+
+{# prototype only: booking doesn't save anything yet #}
+<section aria-labelledby="book-heading">
+  <h2 id="book-heading">Book a personal training session</h2>
+  <form>
+    <label for="session-type">Session type</label>
+    <select id="session-type" name="session-type">
+      <option>Strength</option>
+      <option>Weight loss</option>
+      <option>Mobility and recovery</option>
+    </select>
+
+    <label for="trainer">Trainer</label>
+    <select id="trainer" name="trainer">
+      <option>Any available trainer</option>
+      <option>Trainer 1</option>
+      <option>Trainer 2</option>
+    </select>
+
+    <label for="date">Date</label>
+    <input type="date" id="date" name="date" required>
+
+    <label for="time">Time</label>
+    <input type="time" id="time" name="time" required>
+
+    <button type="submit">Book session</button>
+  </form>
+</section>
+
+<section aria-labelledby="recs-heading">
+  <h2 id="recs-heading">Recommended for you</h2>
+
+  <article>
+    <p><strong>Offer</strong></p>
+    <h3>Check your form</h3>
+    <p>You have been logging strength sessions. A personal training session can help you lift safely and progress faster.</p>
+    <p><a href="#book-heading">Book a session</a></p>
+  </article>
+
+  <article>
+    <p><strong>Offer</strong></p>
+    <h3>Try a class</h3>
+    <p>Add a weekly class to your plan for variety. Free and unlimited with PRO.</p>
+    <p><a href="{{ url_for('plans') }}">See memberships</a></p>
+  </article>
+</section>
+{% endblock %}

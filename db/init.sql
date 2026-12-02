@@ -62,6 +62,17 @@ CREATE TABLE classes (
     end_time TIME NOT NULL
 );
 
+-- one row per meal a customer adds to their eating plan
+CREATE TABLE meal_plan (
+    meal_ID INT AUTO_INCREMENT PRIMARY KEY,
+    customer_ID INT NOT NULL,
+    meal_name VARCHAR(50) NOT NULL,
+    meal_type VARCHAR(20) NOT NULL,        -- Breakfast, Lunch or Dinner
+    description VARCHAR(255) NOT NULL DEFAULT '',
+    FOREIGN KEY (customer_ID) REFERENCES customers(customer_ID)
+);
+
+
 
 -- membership foreign keys
 ALTER TABLE membership

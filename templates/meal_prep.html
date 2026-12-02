@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}My eating plan{% endblock %}
+
+{% block content %}
+<h1>My eating plan</h1>
+
+<section aria-labelledby="meal-heading">
+  <h2 id="meal-heading">Add a meal</h2>
+  <form method="post">
+    <label for="meal_name">Meal name</label>
+    <input type="text" id="meal_name" name="meal_name" maxlength="50" required>
+
+    <label for="meal_type">Meal type</label>
+    <select id="meal_type" name="meal_type">
+      <option>Breakfast</option>
+      <option>Lunch</option>
+      <option>Dinner</option>
+    </select>
+
+    <label for="description">Description (optional)</label>
+    <textarea id="description" name="description" rows="3" maxlength="255"></textarea>
+
+    <button type="submit">Add meal</button>
+  </form>
+</section>
+
+<section aria-labelledby="meals-heading">
+  <h2 id="meals-heading">Your meals</h2>
+  {# "meals" is the list app.py sends with render_template #}
+  {% if meals %}
+  <ul>
+    {% for meal in meals %}
+    <li>
+      <strong>{{ meal.meal_name }}</strong> ({{ meal.meal_type }})
+      {% if meal.description %}<br>{{ meal.description }}{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>You haven't added any meals yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,309 @@
+/* ToKa Fitness - simple stylesheet
+   Colours are taken from the design: dark brown header, orange page,
+   light orange cards and dark grey buttons. */
+
+:root {
+  --brown: #352008;   /* header and footer */
+  --orange: #f7934c;  /* page background */
+  --card: #f7b05b;    /* cards */
+  --field: #fcd9a8;   /* form boxes, a bit lighter than the cards */
+  --dark: #2c2c2c;    /* buttons */
+  --border: #6b4a1f;
+  --text: #1c1c1c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* everything is sized in rem, so changing the root font size
+   (the text size slider) scales the whole page */
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  background: var(--orange);
+  color: var(--text);
+}
+
+a {
+  color: var(--text);
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* keyboard focus outline (dark on the orange, white on the brown header) */
+:focus-visible {
+  outline: 3px solid var(--dark);
+  outline-offset: 2px;
+}
+
+header :focus-visible {
+  outline-color: #fff;
+}
+
+/* skip link: hidden off screen until you tab to it */
+a[href="#main"] {
+  position: absolute;
+  left: -999px;
+  top: 0.5rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  color: #000;
+}
+
+a[href="#main"]:focus {
+  left: 0.5rem;
+}
+
+/* ---------- header and navigation ---------- */
+
+header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.5rem 1rem 0.75rem;
+  background: var(--brown);
+  color: #fff;
+}
+
+/* accessibility options take the whole top row */
+header > section {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 0.85rem;
+}
+
+header label {
+  display: inline;
+  margin: 0;
+  font-weight: 400;
+}
+
+header button {
+  padding: 0.2rem 0.6rem;
+  font-size: 0.85rem;
+  background: transparent;
+  border: 1px solid #fff;
+}
+
+header button:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+header > p {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+header > p a {
+  color: #fff;
+  text-decoration: none;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  display: block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  color: #fff;
+  text-decoration: none;
+}
+
+nav a:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* the page you are currently on */
+nav a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* on small screens the menu drops under the site name */
+@media (max-width: 600px) {
+  header nav {
+    grid-column: 1 / -1;
+  }
+
+  nav ul {
+    justify-content: flex-start;
+  }
+}
+
+/* ---------- page content ---------- */
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2rem;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: 1.75rem;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.25rem;
+}
+
+h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+/* each section is a light orange card */
+main section {
+  margin-bottom: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* a smaller box inside a card (memberships, offers) */
+main article {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+main article p {
+  margin: 0.25rem 0;
+}
+
+ul {
+  padding-left: 1.25rem;
+}
+
+li {
+  margin-bottom: 0.4rem;
+}
+
+/* ---------- forms ---------- */
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+select,
+textarea {
+  width: 100%;
+  margin-bottom: 0.9rem;
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--field);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input[type="checkbox"] {
+  margin-right: 0.5rem;
+}
+
+/* the checkbox label is normal weight and sits above the button */
+label:has(input[type="checkbox"]) {
+  margin-bottom: 0.9rem;
+  font-weight: 400;
+}
+
+small {
+  display: block;
+  margin: -0.6rem 0 0.9rem;
+}
+
+/* ---------- buttons ---------- */
+
+button {
+  padding: 0.6rem 1.1rem;
+  font: inherit;
+  color: #fff;
+  background: var(--dark);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #444;
+}
+
+/* ---------- flash messages (from flash() in app.py) ---------- */
+
+[role="status"] ul {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+[role="status"] li {
+  margin-bottom: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left-width: 6px;
+  border-radius: 6px;
+}
+
+[role="status"] .success {
+  border-left-color: #1f6b34;
+}
+
+[role="status"] .error {
+  border-left-color: #a31515;
+}
+
+/* ---------- footer ---------- */
+
+footer {
+  padding: 1rem;
+  background: var(--brown);
+  color: #fff;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+footer p {
+  max-width: 760px;
+  margin: 0.25rem auto;
+}

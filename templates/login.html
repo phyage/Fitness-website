@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Log in{% endblock %}
+
+{% block content %}
+<h1>Your account</h1>
+
+<section aria-labelledby="login-heading">
+  <h2 id="login-heading">Log in</h2>
+  <form method="post">
+    <label for="login-email">Email</label>
+    <input type="email" id="login-email" name="email" placeholder="e.g. John.Doe@gmail.com" autocomplete="email" required>
+
+    <label for="login-password">Password</label>
+    <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+
+    <button type="submit">Log in</button>
+  </form>
+  <p>Don't have an account? <a href="{{ url_for('register') }}">Register</a></p>
+</section>
+
+{# prototype only: password reset isn't connected yet #}
+<section aria-labelledby="reset-heading">
+  <h2 id="reset-heading">Forgot your password?</h2>
+  <form>
+    <label for="reset-email">Email</label>
+    <input type="email" id="reset-email" name="email" autocomplete="email" required>
+    <button type="submit">Send reset link</button>
+  </form>
+</section>
+{% endblock %}

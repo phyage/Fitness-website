@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}My workout plan{% endblock %}
+
+{% block content %}
+<h1>My workout plan</h1>
+
+<section aria-labelledby="workout-heading">
+  <h2 id="workout-heading">Add a workout</h2>
+  {# the name= on each box must match request.form["..."] in app.py #}
+  <form method="post">
+    <label for="workout_name">Workout name</label>
+    <input type="text" id="workout_name" name="workout_name" maxlength="50" required>
+
+    <label for="workout_type">Goal</label>
+    <select id="workout_type" name="workout_type">
+      <option>Build strength</option>
+      <option>Lose weight</option>
+      <option>Improve stamina</option>
+      <option>Stay mobile</option>
+    </select>
+
+    <label for="workout_length">Length (minutes)</label>
+    <input type="number" id="workout_length" name="workout_length" min="1" max="600" required>
+
+    <button type="submit">Add workout</button>
+  </form>
+</section>
+
+<section aria-labelledby="saved-heading">
+  <h2 id="saved-heading">Your saved workouts</h2>
+  {# "workouts" is the list app.py sends with render_template #}
+  {% if workouts %}
+  <ul>
+    {% for workout in workouts %}
+    <li><strong>{{ workout.workout_name }}</strong> - {{ workout.workout_type }}, {{ workout.workout_length }} minutes</li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>You haven't added any workouts yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

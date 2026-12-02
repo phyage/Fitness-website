@@ -1,37 +1,8 @@
-<!DOCTYPE html>
-<html lang="en-GB">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ToKa Fitness - Plans and content</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-<a href="#main">Skip to main content</a>
+{% block title %}Plans and content{% endblock %}
 
-<header>
-  <section aria-label="Accessibility options">
-    <label for="text-size">Text size</label>
-    <input type="range" id="text-size" min="100" max="200" step="10" value="100">
-    <button type="button">High contrast</button>
-    <button type="button">Easy-read font</button>
-  </section>
-
-  <p><a href="index.html">ToKa Fitness</a></p>
-
-  <nav aria-label="Main">
-    <ul>
-      <li><a href="index.html">Advice</a></li>
-      <li><a href="plans.html" aria-current="page">Plans and content</a></li>
-      <li><a href="training.html">My training</a></li>
-      <li><a href="account.html">Account</a></li>
-      <li><button type="button">Log out</button></li>
-    </ul>
-  </nav>
-</header>
-
-<main id="main">
-
+{% block content %}
 <h1>Plans and premium content</h1>
 
 <section aria-labelledby="preview-heading">
@@ -80,6 +51,7 @@
   </article>
 </section>
 
+{# prototype only: payment isn't connected yet #}
 <section aria-labelledby="pay-heading">
   <h2 id="pay-heading">Pay online</h2>
   <p>Payment is taken on our payment provider's secure page. ToKa never sees or stores your card details.</p>
@@ -93,13 +65,4 @@
     <button type="submit">Continue to secure payment</button>
   </form>
 </section>
-
-</main>
-
-<footer>
-  <p><strong>Privacy.</strong> ToKa Fitness stores your personal and health data in line with UK GDPR. Passwords are stored securely and payments are handled by a trusted payment provider.</p>
-  <p>This site can be used with a keyboard and a screen reader.</p>
-</footer>
-
-</body>
-</html>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Friends and challenges{% endblock %}
+
+{% block content %}
+<h1>Friends and challenges</h1>
+
+{# prototype only: these buttons and the form don't save anything yet #}
+<section aria-labelledby="share-heading">
+  <h2 id="share-heading">Share</h2>
+  <button type="button">Share my workout</button>
+  <button type="button">Share an achievement</button>
+</section>
+
+<section aria-labelledby="challenges-heading">
+  <h2 id="challenges-heading">Challenges</h2>
+  <ul>
+    <li>30-day plank <button type="button" aria-pressed="false">Join</button></li>
+    <li>10,000 steps a day <button type="button" aria-pressed="false">Join</button></li>
+  </ul>
+</section>
+
+<section aria-labelledby="friend-heading">
+  <h2 id="friend-heading">Add a friend</h2>
+  <form>
+    <label for="friend">Their ToKa username</label>
+    <input type="text" id="friend" name="friend" autocomplete="off" required>
+    <button type="submit">Send request</button>
+  </form>
+</section>
+{% endblock %}
