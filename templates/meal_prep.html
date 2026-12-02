@@ -26,19 +26,28 @@
 </section>
 
 <section aria-labelledby="meals-heading">
-  <h2 id="meals-heading">Your meals</h2>
-  {# "meals" is the list app.py sends with render_template #}
-  {% if meals %}
-  <ul>
-    {% for meal in meals %}
-    <li>
-      <strong>{{ meal.meal_name }}</strong> ({{ meal.meal_type }})
-      {% if meal.description %}<br>{{ meal.description }}{% endif %}
-    </li>
-    {% endfor %}
-  </ul>
-  {% else %}
-  <p>You haven't added any meals yet.</p>
-  {% endif %}
+    <h2 id="meals-heading">Your meals</h2>
+
+    {% if meals %}
+    <ul>
+        {% for meal in meals %}
+        <li>
+            <strong>{{ meal.meal_name }}</strong>
+            ({{ meal.meal_type }})
+
+            {% if meal.description %}
+                <p>{{ meal.description }}</p>
+            {% endif %}
+
+            <form method="post"
+                  action="{{ url_for('remove_meal', meal_id=meal.meal_ID) }}">
+                <button type="submit">Remove</button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>You haven't added any meals yet.</p>
+    {% endif %}
 </section>
 {% endblock %}

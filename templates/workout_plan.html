@@ -20,24 +20,39 @@
       <option>Stay mobile</option>
     </select>
 
-    <label for="workout_length">Length (minutes)</label>
+    <label for="workout_length">reps</label>
     <input type="number" id="workout_length" name="workout_length" min="1" max="600" required>
+
+    <label for="workout_sets">sets</label>
+    <input type="number" id="workout_sets" name="workout_sets" min="1" max="50" required>
+
+    <label for="workout_description">Description (optional)</label>
+    <textarea id="workout_description" name="workout_description" rows="3" maxlength="255"></textarea>
 
     <button type="submit">Add workout</button>
   </form>
 </section>
 
 <section aria-labelledby="saved-heading">
-  <h2 id="saved-heading">Your saved workouts</h2>
-  {# "workouts" is the list app.py sends with render_template #}
-  {% if workouts %}
-  <ul>
-    {% for workout in workouts %}
-    <li><strong>{{ workout.workout_name }}</strong> - {{ workout.workout_type }}, {{ workout.workout_length }} minutes</li>
-    {% endfor %}
-  </ul>
-  {% else %}
-  <p>You haven't added any workouts yet.</p>
-  {% endif %}
+    <h2 id="saved-heading">Your saved workouts</h2>
+
+    {% if workouts %}
+    <ul>
+        {% for workout in workouts %}
+        <li>
+            <strong>{{ workout.workout_name }}</strong>
+            - {{ workout.workout_type }},
+            {{ workout.workout_length }} reps
+
+            <form method="post"
+                  action="{{ url_for('remove_workout', workout_id=workout.workout_ID) }}">
+                <button type="submit">Remove</button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>You haven't added any workouts yet.</p>
+    {% endif %}
 </section>
 {% endblock %}

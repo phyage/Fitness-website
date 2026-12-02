@@ -21,7 +21,7 @@ def get_db():
     )
 
 
-# ---------------------------------------------------------------- pages
+# pages
 # these just show a template, nothing is saved on them
 
 @app.route("/")
@@ -34,11 +34,6 @@ def plans():
     return render_template("plans.html")
 
 
-@app.route("/training")
-def training():
-    return render_template("training.html")
-
-
 @app.route("/friends")
 def friends():
     return render_template("friends.html")
@@ -49,7 +44,7 @@ def session_book():
     return render_template("session_book.html")
 
 
-# ---------------------------------------------------------------- accounts
+# accounts
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
@@ -131,7 +126,7 @@ def login():
             session["user_id"] = user["customer_ID"]
             session["username"] = user["username"]
             flash(f"Welcome back, {user['username']}!", "success")
-            return redirect(url_for("training"))
+            return redirect(url_for("index"))
 
         flash("Incorrect email or password.", "error")
 
@@ -145,7 +140,7 @@ def logout():
     return redirect(url_for("index"))
 
 
-# ---------------------------------------------------------------- workout plan
+# workout plan
 
 @app.route("/workout_plan", methods=["GET", "POST"])
 def workout_plan():
@@ -194,7 +189,7 @@ def workout_plan():
     try:
         with conn.cursor() as cur:
             cur.execute(
-                "SELECT workout_name, workout_length, workout_type "
+                "SELECT workout_ID, workout_name, workout_length, workout_type, workout_description, workout_sets "
                 "FROM workouts WHERE customer_ID = %s ORDER BY workout_ID",
                 (session["user_id"],),
             )
@@ -245,7 +240,7 @@ def meal_prep():
     try:
         with conn.cursor() as cur:
             cur.execute(
-                "SELECT meal_name, meal_type, description "
+                "SELECT meal_ID, meal_name, meal_type, description "
                 "FROM meal_plan WHERE customer_ID = %s ORDER BY meal_ID",
                 (session["user_id"],),
             )
@@ -254,3 +249,56 @@ def meal_prep():
         conn.close()
 
     return render_template("meal_prep.html", meals=my_meals)
+
+# ---------------------------------------------------------------- remove workout
+
+@app.route("/remove_workout/<int:workout_id>", methods=["POST"])
+def remove_workout(workout_id):
+    if not session.get("user_id"):
+        flash("Please log in first.", "error")
+        return redirect(url_for("login"))
+
+    conn = get_db()
+    try:
+        with conn.cursor() as cur:
+            cur.execute(
+                "DELETE FROM workouts WHERE workout_ID = %s AND customer_ID = %s",
+                (workout_id, session["user_id"]),
+            )
+            conn.commit()
+
+            if cur.rowcount == 0:
+                flash("Workout not found.", "error")
+            else:
+                flash("Workout removed.", "success")
+    finally:
+        conn.close()
+
+    return redirect(url_for("workout_plan"))
+
+
+# ---------------------------------------------------------------- remove meal
+
+@app.route("/remove_meal/<int:meal_id>", methods=["POST"])
+def remove_meal(meal_id):
+    if not session.get("user_id"):
+        flash("Please log in first.", "error")
+        return redirect(url_for("login"))
+
+    conn = get_db()
+    try:
+        with conn.cursor() as cur:
+            cur.execute(
+                "DELETE FROM meal_plan WHERE meal_ID = %s AND customer_ID = %s",
+                (meal_id, session["user_id"]),
+            )
+            conn.commit()
+
+            if cur.rowcount == 0:
+                flash("Meal not found.", "error")
+            else:
+                flash("Meal removed.", "success")
+    finally:
+        conn.close()
+
+    return redirect(url_for("meal_prep"))
