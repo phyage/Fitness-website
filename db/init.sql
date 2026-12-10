@@ -31,7 +31,9 @@ CREATE TABLE workouts (
     content_ID INT NULL,                
     workout_name CHAR(50) NOT NULL,
     workout_length INT NOT NULL,
-    workout_type CHAR(50) NOT NULL
+    workout_type CHAR(50) NOT NULL,
+    workout_description CHAR(255) NOT NULL,
+    workout_sets INT NOT NULL
 );
 
 
