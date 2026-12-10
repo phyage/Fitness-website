@@ -1,8 +1,4 @@
-/* ToKa Fitness - simple stylesheet
-   Colours are taken from the design: dark brown header, orange page,
-   light orange cards and dark grey buttons. */
-
-:root {
+:root{
   --brown: #352008;   /* header and footer */
   --orange: #f7934c;  /* page background */
   --card: #f7b05b;    /* cards */
@@ -16,8 +12,6 @@
   box-sizing: border-box;
 }
 
-/* everything is sized in rem, so changing the root font size
-   (the text size slider) scales the whole page */
 body {
   margin: 0;
   font-family: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
