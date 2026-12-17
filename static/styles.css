@@ -39,7 +39,7 @@ header :focus-visible {
   outline-color: #fff;
 }
 
-/* skip link: hidden off screen until you tab to it */
+/* hidden off screen until you tab to it */
 a[href="#main"] {
   position: absolute;
   left: -999px;
@@ -258,30 +258,6 @@ button {
 
 button:hover {
   background: #444;
-}
-
-
-[role="status"] ul {
-  margin: 0 0 1rem;
-  padding: 0;
-  list-style: none;
-}
-
-[role="status"] li {
-  margin-bottom: 0.5rem;
-  padding: 0.6rem 1rem;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-left-width: 6px;
-  border-radius: 6px;
-}
-
-[role="status"] .success {
-  border-left-color: #1f6b34;
-}
-
-[role="status"] .error {
-  border-left-color: #a31515;
 }
 
 /*footer */
