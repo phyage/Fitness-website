@@ -5,13 +5,11 @@ from flask import Flask, flash, redirect, render_template, request, session, url
 from werkzeug.security import check_password_hash, generate_password_hash
 
 app = Flask(__name__)
-# needed for sessions (staying logged in) and for flash() messages
 app.secret_key = os.environ.get("SECRET_KEY", "dev-only-secret")
 
 
 def get_db():
     """Open a new connection to the MariaDB container."""
-    # the details come from the environment (.env / docker compose), not from this file
     return pymysql.connect(
         host=os.environ.get("DB_HOST", "db"),
         user=os.environ.get("DB_USER"),
@@ -19,10 +17,6 @@ def get_db():
         database=os.environ.get("DB_NAME"),
         cursorclass=pymysql.cursors.DictCursor,  # rows come back as dictionaries
     )
-
-
-# pages
-# these just show a template, nothing is saved on them
 
 @app.route("/")
 def index():
@@ -55,8 +49,6 @@ def register():
         password = request.form["password"]
         customer_name = request.form["customer_name"].strip()
         dob = request.form["dob"]
-
-        # height and weight arrive as text, so turn them into numbers first
         try:
             height = int(request.form["height"])
             weight = int(request.form["weight"])
@@ -80,8 +72,6 @@ def register():
         conn = get_db()
         try:
             with conn.cursor() as cur:
-                # %s placeholders keep user input separate from the SQL
-                # the password is hashed, so the real password is never stored
                 cur.execute(
                     "INSERT INTO customers "
                     "(username, email, password_hash, customer_name, DOB, height, weight) "
@@ -91,7 +81,6 @@ def register():
                 )
             conn.commit()
         except pymysql.err.IntegrityError:
-            # happens when the username or email is already in the table
             flash("That username or email is already taken.", "error")
             return render_template("register.html")
         finally:
@@ -119,7 +108,6 @@ def login():
             user = cur.fetchone()  # None if no account has that email
         conn.close()
 
-        # check_password_hash compares the typed password with the stored hash
         if user and check_password_hash(user["password_hash"], password):
             session.clear()
             # the navbar and the other pages use "user_id" to know someone is logged in
@@ -148,7 +136,6 @@ def workout_plan():
         flash("Please log in to build your workout plan.", "error")
         return redirect(url_for("login"))
 
-    # POST = the "Add workout" form was submitted
     if request.method == "POST":
         workout_name = request.form["workout_name"].strip()
         workout_type = request.form["workout_type"]
@@ -181,10 +168,9 @@ def workout_plan():
             conn.close()
 
         flash("Workout added.", "success")
-        # redirect so refreshing the page doesn't add the workout twice
         return redirect(url_for("workout_plan"))
 
-    # GET = just show the page, along with this user's saved workouts
+
     conn = get_db()
     try:
         with conn.cursor() as cur:
@@ -200,7 +186,7 @@ def workout_plan():
     return render_template("workout_plan.html", workouts=my_workouts)
 
 
-# ---------------------------------------------------------------- meal plan
+# meal plan
 
 @app.route("/meal_prep", methods=["GET", "POST"])
 def meal_prep():
@@ -250,7 +236,7 @@ def meal_prep():
 
     return render_template("meal_prep.html", meals=my_meals)
 
-# ---------------------------------------------------------------- remove workout
+#remove workout
 
 @app.route("/remove_workout/<int:workout_id>", methods=["POST"])
 def remove_workout(workout_id):
@@ -277,7 +263,7 @@ def remove_workout(workout_id):
     return redirect(url_for("workout_plan"))
 
 
-# ---------------------------------------------------------------- remove meal
+# remove meal
 
 @app.route("/remove_meal/<int:meal_id>", methods=["POST"])
 def remove_meal(meal_id):
